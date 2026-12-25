@@ -6,10 +6,10 @@ function App() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Automatically works whether you open the app via localhost or your local IP address
-    const host = window.location.hostname;
+    // Vercel లో ఉంటే Render URL తీసుకుంటుంది, లేకపోతే మీ local port 5000 తీసుకుంటుంది
+    const apiUrl = import.meta.env.VITE_API_URL || `http://${window.location.hostname}:5000`;
 
-    fetch(`http://${host}:5000/api/data`)
+    fetch(`${apiUrl}/api/data`)
       .then((res) => {
         if (!res.ok) throw new Error('Failed to fetch data from backend');
         return res.json();
