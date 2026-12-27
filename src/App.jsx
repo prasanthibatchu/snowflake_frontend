@@ -25,7 +25,7 @@ function App() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch(API_URL, { signal });
+      const res = await fetch(`${API_URL}/api/data`, { signal });
       if (!res.ok) throw new Error('Failed to fetch data from backend');
       setUsers(await res.json());
     } catch (err) {
