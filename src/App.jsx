@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const API_URL = `http://${window.location.hostname}:5000/api/data`;
-
+// const API_URL = `http://${window.location.hostname}:5000/api/data`;
+const API_URL = import.meta.env.VITE_API_URL || `http://${window.location.hostname}:5000`;
 const COLUMNS = [
   { key: 'ID', label: 'ID' },
   { key: 'NAME', label: 'Name' },
